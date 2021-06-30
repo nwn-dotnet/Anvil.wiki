@@ -36,7 +36,7 @@ dotnet new --list
 
 ![](https://i.imgur.com/Z78kCqt.png)
 
-## 2. Choose an IDE
+## 3. Choose an IDE
 ### Visual Studio Community (Free, Windows)
 https://visualstudio.microsoft.com/downloads/
 
@@ -65,7 +65,7 @@ Make sure the `.NET Core` environment is installed:
 
 ![](https://i.imgur.com/IDucziD.png)
 
-## 3. Next Steps
+## 4. Next Steps
 You are now ready to develop plugins! The next step is to create your plugin project.
 
 This is covered in individual tutorials based on your chosen IDE:
