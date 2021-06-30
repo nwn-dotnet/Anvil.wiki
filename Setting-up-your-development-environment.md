@@ -26,7 +26,7 @@ dotnet new --install NWN.Templates
 
 This will fetch the template package from [nuget](https://www.nuget.org/), the official package manager for .NET that is managed by Microsoft.
 
-A project and file template are included with the package to help simplify the setup of the plugin project. The usage of these templates are covered in the [plugin creation tutorials](https://github.com/nwn-dotnet/Anvil/wiki/Setting-up-your-development-environment#3-next-steps).
+A project and file template are included with the package to help simplify the setup of the plugin project. The usage of these templates are covered in the [plugin creation tutorials](https://github.com/nwn-dotnet/Anvil/wiki/Setting-up-your-development-environment#4-next-steps).
 
 Once installed, you should see the new templates listed. Otherwise, you can list them manually using this command:
 
