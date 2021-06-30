@@ -1,5 +1,3 @@
-# Setting up your development environment
-
 If this is your first time in .NET development, welcome! This first guide should help you set up your environment so you are prepared to make your first plugin.
 
 ## 1. Install the .NET SDK
