@@ -9,11 +9,11 @@ If you have not yet got a working server, please look at the [Getting started gu
 ## Creating a new project
 **1. Launch Visual Studio Code**
 
-**2. Using the `File` dropdown, click "Open Folder".**
+**2. Using the `File` dropdown, click "Open Folder"**
 
 ![](https://i.imgur.com/U1CX26g.png)
 
-**3. Navigate to/create a new empty folder. This folder will store the files for your plugin project.**
+**3. Navigate to/create a new empty folder. This folder will store the files for your plugin project**
 
    - In this example, we will call the plugin `MyFirstPlugin`
    - Click `Select Folder` when you are happy with the location.
@@ -28,18 +28,18 @@ At the bottom of the screen, you should see a new terminal that is pointing to t
 
 ![](https://i.imgur.com/spaEao7.png)
 
-**5. In the terminal, run the following commands:**
+**5. In the terminal, run the following commands**
 
 ```
 dotnet new --install NWN.Templates
 dotnet new anvilplugin
 ```
 
-You should see the following terminal output:
+You should see the following terminal output
 
 ![](https://i.imgur.com/P1xgqeP.png)
 
-And in the explorer view, you should now see 2 files added to the project folder:
+And in the explorer view, you should now see 2 files added to the project folder
 
 ![](https://i.imgur.com/m0jbt33.png)
 
@@ -49,7 +49,7 @@ And in the explorer view, you should now see 2 files added to the project folder
 
 ![](https://i.imgur.com/0G9SR0n.png)
 
-7. Once you have chosen a version, run the following command in the terminal:
+7. Once you have chosen a version, run the following command in the terminal
 
 ```
 dotnet restore
@@ -59,7 +59,7 @@ If you get the following output, the project has been created and is ready for d
 
 ![](https://i.imgur.com/9EH1eOc.png)
 
-If you get something like the following, make sure you have not made a typo in the version name:
+If you get something like the following, make sure you have not made a typo in the version name
 
 ![](https://i.imgur.com/01FaFqg.png)
 
@@ -67,7 +67,7 @@ If you get something like the following, make sure you have not made a typo in t
 
 **8. If you have not already, re-open your project folder using the "Open Folder" dialog**
 
-**9. Open the terminal again, and run the following command:**
+**9. Open the terminal again, and run the following command**
 
 ```
 dotnet build
@@ -91,7 +91,7 @@ When submitting plugins for review in the [plugins forum](https://github.com/nwn
 
 **11. Copy the `<YourPluginName>` folder to the Anvil Plugin directory. This directory should be right next to the `NWN.Anvil.dll` file.**
 
-* E.g. if your plugin is called `MyFirstPlugin`, the directory structure should look like the following:
+* E.g. if your plugin is called `MyFirstPlugin`, the directory structure should look like the following
 ```
     bin/
     |----linux-x86
@@ -115,7 +115,7 @@ When submitting plugins for review in the [plugins forum](https://github.com/nwn
               |----MyFirstPlugin.pdb
 ```
 
-**12. Launch the server! If everything is done correctly, you should see the plugin loading as a message:**
+**12. Launch the server! If everything is done correctly, you should see the plugin loading as a message**
 
 ```
 I [2021/07/02 23:52:04.035] [Anvil.Internal.LoggerManager] Using Logger config: "/nwn/anvil/Plugins/FRC/nlog.config"
