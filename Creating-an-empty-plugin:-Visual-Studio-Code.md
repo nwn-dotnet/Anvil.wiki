@@ -113,7 +113,7 @@ When submitting plugins for review in the [plugins forum](https://github.com/nwn
 </details>
 
 <details>
-<summary>11. Copy the "<YourPluginName>" folder to the Anvil Plugin directory. This directory should be right next to the "NWN.Anvil.dll" file.</summary>
+<summary>11. Copy the "YourPluginName" folder to the Anvil Plugin directory. This directory should be right next to the "NWN.Anvil.dll" file.</summary>
 
 * E.g. if your plugin is called `MyFirstPlugin`, the directory structure should look like the following
 ```
