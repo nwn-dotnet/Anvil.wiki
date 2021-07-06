@@ -7,28 +7,35 @@ If you have not yet installed Visual Studio Code, or the project templates, plea
 If you have not yet got a working server, please look at the [Getting started guides](https://github.com/nwn-dotnet/Anvil#getting-started) in the Readme of the Anvil repository.
 
 ## Creating a new project
-**1. Launch Visual Studio Code**
+1. Launch Visual Studio Code
 
-**2. Using the `File` dropdown, click "Open Folder"**
+<details>
+<summary>2. Using the "File" dropdown, click "Open Folder"</summary>
 
 ![](https://i.imgur.com/U1CX26g.png)
+</details>
 
-**3. Navigate to/create a new empty folder. This folder will store the files for your plugin project**
+<details>
+<summary>3. Navigate to/create a new empty folder. This folder will store the files for your plugin project</summary>
 
    - In this example, we will call the plugin `MyFirstPlugin`
    - Click `Select Folder` when you are happy with the location.
 
 ![](https://i.imgur.com/eJhrlAw.png)
+</details>
 
-**4. Using the `Terminal` dropdown, click "New Terminal"**
+<details>
+<summary>4. Using the "Terminal" dropdown, click "New Terminal"</summary>
 
 ![](https://i.imgur.com/Qyv3sNc.png)
 
 At the bottom of the screen, you should see a new terminal that is pointing to the folder you selected in step 3.
 
 ![](https://i.imgur.com/spaEao7.png)
+</details>
 
-**5. In the terminal, run the following commands**
+<details>
+<summary>5. In the terminal, run the following commands</summary>
 
 ```
 dotnet new --install NWN.Templates
@@ -42,16 +49,20 @@ You should see the following terminal output
 And in the explorer view, you should now see 2 files added to the project folder
 
 ![](https://i.imgur.com/m0jbt33.png)
+</details>
 
 ## Choosing a new Anvil version
 
-6. Click on the file called `<YourPluginName>.csproj`, and double check/change to the desired version of Anvil
+<details>
+<summary>6. Click on the file called `<YourPluginName>.csproj`, and double check/change to the desired version of Anvil</summary>
 
 ![](https://i.imgur.com/zgNWT3q.png)
 
 ![](https://i.imgur.com/0G9SR0n.png)
+</details>
 
-7. Once you have chosen a version, run the following command in the terminal
+<details>
+<summary>7. Once you have chosen a version, run the following command in the terminal</summary>
 
 ```
 dotnet restore
@@ -64,12 +75,18 @@ If you get the following output, the project has been created and is ready for d
 If you get something like the following, make sure you have not made a typo in the version name
 
 ![](https://i.imgur.com/01FaFqg.png)
+</details>
 
-## Running your first build
+## Creating your first build
 
-**8. If you have not already, re-open your project folder using the "Open Folder" dialog**
+<details>
+<summary>8. If you have not already, re-open your project folder using the "Open Folder" dialog</summary>
 
-**9. Open the terminal again, and run the following command**
+![](https://i.imgur.com/U1CX26g.png)
+</details>
+
+<details>
+<summary>9. Open the terminal again, and run the following command</summary>
 
 ```
 dotnet build
@@ -83,15 +100,20 @@ You should see the following terminal output:
 
 Once the build has succeeded, you should see a new directory called `bin` containing the compiled plugin binaries.
 
-**10. Click `Reveal in File Explorer` on the bin folder to navigate to it.**
+</details>
+
+<details>
+<summary>10. Click `Reveal in File Explorer` on the bin folder to navigate to it.</summary>
 
 ![](https://i.imgur.com/rPbPsPg.png)
 
 When submitting plugins for review in the [plugins forum](https://github.com/nwn-dotnet/Anvil/discussions/categories/plugins), copying the plugin to a server, or sharing the plugin with other people, you will need to send the whole folder for the plugin to work.
 
 ![](https://i.imgur.com/myeazf0.png)
+</details>
 
-**11. Copy the `<YourPluginName>` folder to the Anvil Plugin directory. This directory should be right next to the `NWN.Anvil.dll` file.**
+<details>
+<summary>11. Copy the `<YourPluginName>` folder to the Anvil Plugin directory. This directory should be right next to the `NWN.Anvil.dll` file.</summary>
 
 * E.g. if your plugin is called `MyFirstPlugin`, the directory structure should look like the following
 ```
@@ -116,8 +138,10 @@ When submitting plugins for review in the [plugins forum](https://github.com/nwn
               |----MyFirstPlugin.dll
               |----MyFirstPlugin.pdb
 ```
+</details>
 
-**12. Launch the server! If everything is done correctly, you should see the plugin loading as a message**
+<details>
+<summary>12. Launch the server! If everything is done correctly, you should see the plugin loading as a message</summary>
 
 ```
 I [2021/07/02 23:52:04.035] [Anvil.Internal.LoggerManager] Using Logger config: "/nwn/anvil/Plugins/FRC/nlog.config"
@@ -131,7 +155,9 @@ nwnxee-server_1  | I [2021/07/02 23:52:04.327] [NWN.Plugins.PluginLoader] Loadin
 nwnxee-server_1  | I [2021/07/02 23:52:04.336] [NWN.Plugins.PluginLoader] Loaded DotNET plugin (MyFirstPlugin) - /nwn/anvil/Plugins/MyFirstPlugin/MyFirstPlugin.dll
 ```
 
-***
+</details>
+
+## Next Steps
 
 You should now have a working environment for developing plugins, and can start looking into using the Anvil API to write your very first plugin!
 
