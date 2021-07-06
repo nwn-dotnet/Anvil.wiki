@@ -43,6 +43,8 @@ And in the explorer view, you should now see 2 files added to the project folder
 
 ![](https://i.imgur.com/m0jbt33.png)
 
+## Choosing a new Anvil version
+
 6. Click on the file called `<YourPluginName>.csproj`, and double check/change to the desired version of Anvil
 
 ![](https://i.imgur.com/zgNWT3q.png)
