@@ -54,7 +54,7 @@ And in the explorer view, you should now see 2 files added to the project folder
 ## Choosing a new Anvil version
 
 <details>
-<summary>6. Click on the file called `<YourPluginName>.csproj`, and double check/change to the desired version of Anvil</summary>
+<summary>6. Click on the file called "<YourPluginName>.csproj", and double check/change to the desired version of Anvil</summary>
 
 ![](https://i.imgur.com/zgNWT3q.png)
 
@@ -103,7 +103,7 @@ Once the build has succeeded, you should see a new directory called `bin` contai
 </details>
 
 <details>
-<summary>10. Click `Reveal in File Explorer` on the bin folder to navigate to it.</summary>
+<summary>10. Click "Reveal in File Explorer" on the bin folder to navigate to it.</summary>
 
 ![](https://i.imgur.com/rPbPsPg.png)
 
@@ -113,7 +113,7 @@ When submitting plugins for review in the [plugins forum](https://github.com/nwn
 </details>
 
 <details>
-<summary>11. Copy the `<YourPluginName>` folder to the Anvil Plugin directory. This directory should be right next to the `NWN.Anvil.dll` file.</summary>
+<summary>11. Copy the "<YourPluginName>" folder to the Anvil Plugin directory. This directory should be right next to the "NWN.Anvil.dll" file.</summary>
 
 * E.g. if your plugin is called `MyFirstPlugin`, the directory structure should look like the following
 ```
