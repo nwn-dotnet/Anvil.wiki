@@ -10,7 +10,7 @@ If you have not yet got a working server, please look at the [Getting started gu
 1. Launch Visual Studio
 
 <details>
-<summary>2. In the startup screen, click `Continue without code`</summary>
+<summary>2. In the startup screen, click "Continue without code"</summary>
 
 ![](https://i.imgur.com/IQavXPW.png)
 </details>
@@ -22,7 +22,7 @@ If you have not yet got a working server, please look at the [Getting started gu
 </details>
 
 <details>
-<summary>4. Ensure the `Show all .NET Core templates in the New project dialog` option is checked, under `Environment/Preview Features`, then click OK.</summary>
+<summary>4. Ensure the "Show all .NET Core templates in the New project dialog" option is checked, under "Environment/Preview Features", then click OK.</summary>
 
 ![](https://i.imgur.com/jqLzbqb.png)
 </details>
@@ -30,13 +30,13 @@ If you have not yet got a working server, please look at the [Getting started gu
 5. Restart Visual Studio
 
 <details>
-<summary>6. In the start screen, click `Create a new project`</summary>
+<summary>6. In the start screen, click "Create a new project"</summary>
 
 ![](https://i.imgur.com/IeIpVqF.png)
 </details>
 
 <details>
-<summary>7. In the new project window, use the dropdown filters to find the `NWN DotNET Anvil Plugin` template, then click next.</summary>
+<summary>7. In the new project window, use the dropdown filters to find the "NWN DotNET Anvil Plugin" template, then click next.</summary>
 
 ![](https://i.imgur.com/K9uwcU9.png)
 </details>
@@ -52,19 +52,19 @@ If you have not yet got a working server, please look at the [Getting started gu
 ## Choosing a new Anvil version
 
 <details>
-<summary>9. In the `Tools` menu, select `NuGet Package Manager/Manage NuGet Packages for Solution`</summary>
+<summary>9. In the "Tools" menu, select "NuGet Package Manager/Manage NuGet Packages for Solution"</summary>
 
 ![](https://i.imgur.com/tWJiwuX.png)
 </details>
 
 <details>
-<summary>10. In the `Installed` tab, click `NWN.Anvil`</summary>
+<summary>10. In the "Installed" tab, click "NWN.Anvil"</summary>
 
 ![](https://i.imgur.com/JZxaf3u.png)
 </details>
 
 <details>
-<summary>11. Check the box next to your plugin project, then select the desired version using the dropdown and click `Install`</summary>
+<summary>11. Check the box next to your plugin project, then select the desired version using the dropdown and click "Install"</summary>
 
 ![](https://i.imgur.com/tlWSUo1.png)
 
@@ -74,7 +74,7 @@ If you have not yet got a working server, please look at the [Getting started gu
 ## Creating your first build
 
 <details>
-<summary>12. If you have not already, re-open your project by selecting the `.sln` file</summary>
+<summary>12. If you have not already, re-open your project by selecting the ".sln" file</summary>
 
 ![](https://i.imgur.com/qx2J20L.png)
 </details>
