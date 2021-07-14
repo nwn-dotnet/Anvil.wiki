@@ -9,7 +9,7 @@ Then follow the [official instructions](https://github.com/OmniSharp/omnisharp-v
 For remote debugging, eg. using Docker, see [Attaching to remote processes](https://github.com/OmniSharp/omnisharp-vscode/wiki/Attaching-to-remote-processes)
 
 ### Hints on remote debugging with Docker
-Make sure you have a debuggable image by installing vsdbg. It is recommended to contain the debug files within a separate image from that which you deploy. For instance, create this `Debug.Dockerfile` where `my-image:my-tag` is an image you could deploy.
+Make sure you have a debuggable image by installing vsdbg. It is recommended to contain the debug files within a separate image from that which you deploy. For instance, create this `Debug.Dockerfile` where `my-image:my-tag` is a deployable image.
 ```Dockerfile
 FROM my-image:my-tag
 RUN mkdir -p ~/.ssh
