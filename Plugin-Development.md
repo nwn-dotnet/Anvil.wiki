@@ -10,6 +10,7 @@ If you are a beginner, it is recommended to follow these tutorials in order.
 * [Plugin Service Basics](https://github.com/nwn-dotnet/Anvil/wiki/Plugin-Service-Basics)
 * [Subscribing to Game Events](https://github.com/nwn-dotnet/Anvil/wiki/Subscribing-to-Game-Events)
 * [Bundling Resources with your Plugin](https://github.com/nwn-dotnet/Anvil/wiki/Bundling-Resources-with-your-Plugin)
+* [Debugging](https://github.com/nwn-dotnet/Anvil/wiki/Debugging)
 
 ## Developer Resources
 * [API Documentation](https://nwn-dotnet.github.io/Anvil/)
