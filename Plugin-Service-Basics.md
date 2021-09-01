@@ -72,7 +72,7 @@ _(They might show up in the right order for you! But it is not deterministic!)_
 
 Since `ServiceB` has no knowledge about `ServiceA`, Anvil doesn't know that it should construct a certain service before another.
 
-To get around this, we define a Service Dependency in `ServiceB`'s constructor:
+To solve this, we define a Service Dependency in `ServiceB`'s constructor:
 
 ```cs
   public ServiceB()
