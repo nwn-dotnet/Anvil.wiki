@@ -128,20 +128,20 @@ This is a pattern called _**Dependency Injection**_, and is a fundamental core c
 Another way to visualise this is via property injection. This is functionally identical to the constructor method above:
 
 ```cs
-  [ServiceBinding(typeof(ServiceB))]
-  public class ServiceB : IInitializable // Notifies anvil that we implement an Init() method, and it should be called during startup.
+[ServiceBinding(typeof(ServiceB))]
+public class ServiceB : IInitializable // Notifies anvil that we implement an Init() method, and it should be called during startup.
+{
+  private static readonly Logger Log = LogManager.GetCurrentClassLogger();
+
+  [Inject] // Create, and Inject Service A before calling...
+  private ServiceA ServiceA { get; set; }
+
+  /// ...The Init() function.
+  public void Init()
   {
-    private static readonly Logger Log = LogManager.GetCurrentClassLogger();
-
-    [Inject] // Create, and Inject Service A before calling...
-    private ServiceA ServiceA { get; set; }
-
-    /// ...The Init() function.
-    public void Init()
-    {
-      Log.Info("Service B Loaded!");
-    }
+    Log.Info("Service B Loaded!");
   }
+}
 ```
 
 **As an exercise, try making your own ServiceC class that instead logs a message before ServiceA and ServiceB!**
@@ -156,41 +156,41 @@ Let's say you have the following two services. We want to log the message, but o
 But we do our "coolness" check in a separate service called `CoolUserService`:
 
 ```cs
-  [ServiceBinding(typeof(CoolUserService))]
-  public class CoolUserService
+[ServiceBinding(typeof(CoolUserService))]
+public class CoolUserService
+{
+  // Returns true if the specified player is cool or not.
+  public bool IsCoolUser(NwPlayer player)
   {
-    // Returns true if the specified player is cool or not.
-    public bool IsCoolUser(NwPlayer player)
+    if (player.IsDM)
     {
-      if (player.IsDM)
-      {
-        return true;
-      }
-      else
-      {
-        return false;
-      }
+      return true;
+    }
+    else
+    {
+      return false;
     }
   }
+}
 ```
 
 ```cs
-  [ServiceBinding(typeof(PlayerService))]
-  public class PlayerService
+[ServiceBinding(typeof(PlayerService))]
+public class PlayerService
+{
+  private static readonly Logger Log = LogManager.GetCurrentClassLogger();
+
+  public PlayerService()
   {
-    private static readonly Logger Log = LogManager.GetCurrentClassLogger();
-
-    public PlayerService()
-    {
-      NwModule.Instance.OnClientEnter += OnClientEnter;
-    }
-
-    // When a player connects, check if they are cool or not.
-    private void OnClientEnter(ModuleEvents.OnClientEnter eventData)
-    {
-      Log.Info($"{eventData.Player.PlayerName} is cool!");
-    }
+    NwModule.Instance.OnClientEnter += OnClientEnter;
   }
+
+  // When a player connects, check if they are cool or not.
+  private void OnClientEnter(ModuleEvents.OnClientEnter eventData)
+  {
+    Log.Info($"{eventData.Player.PlayerName} is cool!");
+  }
+}
 ```
 
 How do we access this member? The immediate temptation would be to make the `IsCoolUser` function static, so it can then be accessed like so:
@@ -265,7 +265,7 @@ using Anvil.Services;
 using NLog;
 
 [ServiceBinding(typeof(CoolUserService))]
-public sealed class CoolUserService
+public class CoolUserService
 {
   public bool IsCoolUser(NwPlayer player)
   {
@@ -330,7 +330,7 @@ using Anvil.Services;
 using NLog;
 
 [ServiceBinding(typeof(PlayerCountTrackingService))]
-public sealed class PlayerCountTrackingService
+public class PlayerCountTrackingService
 {
   private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
