@@ -312,3 +312,36 @@ nwnxee-server_1  | I [2021/09/01 21:11:36.199] [PlayerService] SomeDM is cool!
 Now that you know how to reference other services, try to push yourself to make smaller services with single responsibilities! You might find ways to reuse code that you never considered before, and save yourself a lot of headache from debugging monolithic service classes.
 
 ***
+
+## Anvil Services
+
+Anvil is bundled with a growing set of core services that you can use in your own services.
+
+You can find a list of all available bundled services [HERE](https://nwn-dotnet.github.io/Anvil/namespaceAnvil_1_1Services.html).
+
+Similar to the dependency setup in the last section, simply define the service as a dependency in your service constructor.
+
+As a example, here is how to log the number of players every 10 minutes using Anvil's `ScheduleService`:
+
+```cs
+using System;
+using Anvil.API;
+using Anvil.Services;
+using NLog;
+
+[ServiceBinding(typeof(PlayerCountTrackingService))]
+public sealed class PlayerCountTrackingService
+{
+  private static readonly Logger Log = LogManager.GetCurrentClassLogger();
+
+  public PlayerCountTrackingService(SchedulerService schedulerService) // SchedulerService is a service bundled with Anvil.
+  {
+    schedulerService.ScheduleRepeating(LogPlayerCount, TimeSpan.FromMinutes(10));
+  }
+
+  private void LogPlayerCount()
+  {
+    Log.Info($"Online Players: {NwModule.Instance.PlayerCount}");
+  }
+}
+```
