@@ -113,27 +113,16 @@ When submitting plugins for review in the [plugins forum](https://github.com/nwn
 </details>
 
 <details>
-<summary>11. Copy the "YourPluginName" folder to the Anvil Plugin directory. This directory should be right next to the "NWN.Anvil.dll" file.</summary>
+<summary>11. Copy the "YourPluginName" folder to the Anvil Plugin directory. This directory should be inside your NWN home directory (modules/hak/etc), under `anvil/plugins`</summary>
 
 * E.g. if your plugin is called `MyFirstPlugin`, the directory structure should look like the following
 ```
-    bin/
-    |----linux-x86
-         |----nwserver-linux
-         |----NWNX_DotNET.so
-         |----NWNX_SWIG_DotNET.so
-    modbin/
-    |----NLog.dll
-    |----NWN.Core.dll
-    |----NWN.Anvil.deps.json
-    |----NWN.Anvil.dll
-    |----NWN.Anvil.runtimeconfig.dev.json
-    |----NWN.Anvil.runtimeconfig.json
-    |----NWN.Anvil.xml
-    |----NWN.Native.dll
-    |----LightInject.dll
+    hak/
+    tlk/
+    modules/
+    anvil/
     |----Plugins/
-         |----YourPlugin/
+         |----MyFirstPlugin/
               |----MyFirstPlugin.deps.json
               |----MyFirstPlugin.dll
               |----MyFirstPlugin.pdb
