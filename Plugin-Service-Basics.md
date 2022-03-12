@@ -13,7 +13,7 @@ Here is an example of a very basic service, that simply logs a message when the 
 
 ```cs
 using NLog;
-using NWN.Services;
+using Anvil.Services;
 
 [ServiceBinding(typeof(ServiceA))]
 public class ServiceA
