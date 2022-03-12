@@ -92,7 +92,7 @@ Becomes:
 Full Code:
 ```cs
 using NLog;
-using NWN.Services;
+using Anvil.Services;
 
 [ServiceBinding(typeof(ServiceA))]
 public class ServiceA
