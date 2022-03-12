@@ -22,6 +22,14 @@ services:
 ```
 2. Change `image: nwndotnet/anvil:8193.34.2` to the appropriate version you wish to run.
 
+The following tags are supported. It is **STRONGLY** recommended to pin your server to a specific version or commit instead of the `latest` tag.
+
+|Tag|Example|
+|-|-|
+|`latest`|`nwndotnet/anvil:latest`|
+|`<version>`|`nwndotnet/anvil:8193.22.1`|
+|`<commit-hash>`|`nwndotnet/anvil:c09d2f6`|
+
 3. Open your terminal and execute the following in the same directory you created `docker-compose.yml`
 ```
 docker-compose up
@@ -29,7 +37,7 @@ docker-compose up
 4. The server should now be running!
 
 ## Configuration
-After Anvil has launched for the first time, 2 new folders will be created:
+After Anvil has launched for the first time, several new folders will be created:
 
 - `logs` contains log output from the server and anvil services
 - `server` contains all data specific to your server.
