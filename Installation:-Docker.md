@@ -99,3 +99,5 @@ NWN_RELOADWHENEMPTY=0
 ANVIL_LOG_MODE=Redirect
 ```
  - This is just a subset of available configuration options. See the [NWNX](https://nwnxee.github.io/unified/) and [NWServer](https://hub.docker.com/r/beamdog/nwserver/) README's for further configuration options.
+
+4. The server should now be running your module!
