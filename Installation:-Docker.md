@@ -98,4 +98,4 @@ NWN_RELOADWHENEMPTY=0
 # Redirect server logs to Anvil, so it can be captured and persisted by `anvil.log`
 ANVIL_LOG_MODE=Redirect
 ```
- - This is just a subset of available configuration options. See the [NWNX](https://nwnxee.github.io/unified/) and [NWServer](https://hub.docker.com/r/beamdog/nwserver/) README's for further configuration of these images.
+ - This is just a subset of available configuration options. See the [NWNX](https://nwnxee.github.io/unified/) and [NWServer](https://hub.docker.com/r/beamdog/nwserver/) README's for further configuration options.
