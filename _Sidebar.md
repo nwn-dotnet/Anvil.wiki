@@ -1,5 +1,6 @@
 **[Installation](https://github.com/nwn-dotnet/Anvil/wiki/Installation)**
 - [Docker](https://github.com/nwn-dotnet/Anvil/wiki/Installation:-Docker)
+- [Native](https://github.com/nwn-dotnet/Anvil/wiki/Installation:-Native)
 
 **[Plugin Development](https://github.com/nwn-dotnet/Anvil/wiki/Plugin-Development)**
 - [Setting up your development environment](https://github.com/nwn-dotnet/Anvil/wiki/Setting-up-your-development-environment)
