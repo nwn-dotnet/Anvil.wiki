@@ -1,3 +1,5 @@
+> :warning: We recommend **Docker** over native installs as it isolates your server in a container. This can protect the rest of your system in the event that a malicious plugin is installed.
+
 ## Prerequisites
 .NET 6.0: https://docs.microsoft.com/en-us/dotnet/core/install/linux
 
