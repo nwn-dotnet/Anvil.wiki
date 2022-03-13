@@ -1,3 +1,5 @@
+**[Installation](https://github.com/nwn-dotnet/Anvil/wiki/Plugin-Development)**
+- [Docker](https://github.com/nwn-dotnet/Anvil/wiki/Installation:-Docker)
 **[Plugin Development](https://github.com/nwn-dotnet/Anvil/wiki/Plugin-Development)**
 - [Setting up your development environment](https://github.com/nwn-dotnet/Anvil/wiki/Setting-up-your-development-environment)
 - [Introduction to C#](https://docs.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/)
