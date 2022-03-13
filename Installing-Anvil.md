@@ -4,7 +4,7 @@ If you are already running an NWNX server, all of your existing code will work o
 
 There are two types of Anvil installs - click the links for install instructions:
 
- - [Docker](https://github.com/nwn-dotnet/Anvil/wiki/Installation:-Docker)
- - [Native](https://github.com/nwn-dotnet/Anvil/wiki/Installation:-Native)
+ - [Docker](https://github.com/nwn-dotnet/Anvil/wiki/Installing-Anvil:-Docker)
+ - [Native](https://github.com/nwn-dotnet/Anvil/wiki/Installing-Anvil:-Native)
 
 > :warning: We recommend **Docker** over native installs as it isolates your server in a container. This can protect the rest of your system in the event that a malicious plugin is installed.
