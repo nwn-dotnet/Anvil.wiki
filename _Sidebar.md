@@ -1,6 +1,11 @@
-**[Installation](https://github.com/nwn-dotnet/Anvil/wiki/Installation)**
-- [Docker](https://github.com/nwn-dotnet/Anvil/wiki/Installation:-Docker)
-- [Native](https://github.com/nwn-dotnet/Anvil/wiki/Installation:-Native)
+**[Installing Anvil](https://github.com/nwn-dotnet/Anvil/wiki/Installing-Anvil)**
+- [Docker](https://github.com/nwn-dotnet/Anvil/wiki/Installing-Anvil:-Docker)
+- [Native](https://github.com/nwn-dotnet/Anvil/wiki/Installing-Anvil:-Native)
+
+**Using Anvil**
+- [Configuration Options](https://github.com/nwn-dotnet/Anvil/wiki/Configuration-Options)
+- [Installing Plugins: Local](https://github.com/nwn-dotnet/Anvil/wiki/Installing-Plugins:-Local)
+- [Installing Plugins: Paket](https://github.com/nwn-dotnet/Anvil/wiki/Installing-Plugins:-Paket)
 
 **[Plugin Development](https://github.com/nwn-dotnet/Anvil/wiki/Plugin-Development)**
 - [Setting up your development environment](https://github.com/nwn-dotnet/Anvil/wiki/Setting-up-your-development-environment)
