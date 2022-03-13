@@ -1,5 +1,3 @@
-## Installing Anvil
-
 Anvil is a C# plugin and API framework that utilises the NWNX DotNET plugin and is a drop-in addition for existing NWNX servers.
 
 If you are already running an NWNX server, all of your existing code will work of out the box, while adding support for Anvil plugins.
