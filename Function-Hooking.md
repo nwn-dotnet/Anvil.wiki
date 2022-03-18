@@ -6,7 +6,9 @@ Anvil offers two ways of hooking functions that are used depending on the contex
 ## Delegate Marshalling
 Delegate marshalling is the general type we use for services that provided extended functions, and is the easiest to setup.
 
-To start, you will want to declare a delegate that matches the associated C++ function EXACTLY. If the function signature is incorrect, the server will likely crash immediately when the hook is called due to corrupting the stack. In worse cases, the server can become a zombie and crash in an unrelated context.
+To start, you will want to declare a delegate that matches the associated C++ function EXACTLY. See the [Type Map](#type-map) on how these values should be mapped.
+
+If the function signature is incorrect, the server will likely crash immediately when the hook is called due to corrupting the stack. In worse cases, the server can become a zombie and crash in an unrelated context.
 
 ```cs
   [ServiceBinding(typeof(PlayerRestDurationOverrideService))]
@@ -149,6 +151,9 @@ public sealed class OnServerCharacterSave : IEvent
 ```
 
 Now, we declare a delegate the same way as we would in delegate marshalling. The delegate must match the associated C++ function EXACTLY.
+
+See the [Type Map](#type-map) on how these values should be mapped.
+
 ```cs
 public sealed class OnServerCharacterSave : IEvent
 {
@@ -300,7 +305,6 @@ Use these types when translating C++ types to C# types in Anvil:
 
 | C++ Type | C# Type | Notes |
 | ------------- | ------------- | ------------- |
-BOOL | int ||
 bool | int ||
 uint8_t | byte ||
 uint8_t* | byte* ||
@@ -318,6 +322,12 @@ float | float ||
 float* | float* ||
 void | void ||
 void* | void* ||
+BOOL | int ||
+RESTYPE | ushort ||
+ObjectID | uint ||
+OBJECT_ID | uint ||
+STRREF | uint ||
+PlayerID | uint ||
 class/struct pointers (*) | void* | Resolve the original type with `XXX.FromPointer(void*)`.
 class/struct references (&) | void* | Resolve the original type with `XXX.FromPointer(void*)`.
 class/struct values | Special | Function parameters that copy a value instead of a reference are more complex to hook, and required a matching struct in C# as the parameter.<br/>See the `CExoLocStringStruct` example [here](https://github.com/nwn-dotnet/Anvil/blob/development/NWN.Anvil/src/main/Services/Feedback/FeedbackService.cs#L42) in the Feedback Service.
