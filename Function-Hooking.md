@@ -33,7 +33,7 @@ Now that the delegate is defined, we can declare Anvil's `HookService` as a depe
   {
     private delegate uint AIActionRestHook(void* pCreature, void* pNode);
 
-    // FunctionHook holds a reference to the original engine function, so we store it as a field so we can call it in our hook.
+    // FunctionHook holds a reference to the original engine function - we store it as a field so we can call it from our hook.
     private readonly FunctionHook<AIActionRestHook> aiActionRestHook;
 
     public PlayerRestDurationOverrideService(HookService hookService)
@@ -177,7 +177,7 @@ public sealed class OnServerCharacterSave : IEvent
     {
       internal delegate int SaveServerCharacterHook(void* pPlayer, int bBackupPlayer);
 
-      // FunctionHook holds a reference to the original engine function, so we store it as a static field so we can call it in our hook.
+      // FunctionHook holds a reference to the original engine function - we store it as a static field so we can call it in our hook.
       private static FunctionHook<SaveServerCharacterHook> SaveServerCharacterFunctionHook { get; set; }
 
       protected override IDisposable[] RequestHooks()
