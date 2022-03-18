@@ -13,6 +13,7 @@ If you are a beginner, it is recommended to follow these tutorials in order.
 
 ## Advanced topics
 * [Attaching Debuggers](https://github.com/nwn-dotnet/Anvil/wiki/Attaching-Debuggers)
+* [Function Hooking](https://github.com/nwn-dotnet/Anvil/wiki/Function-Hooking)
 
 ## Developer Resources
 * [API Documentation](https://nwn-dotnet.github.io/Anvil/)
