@@ -15,3 +15,4 @@
 - [Subscribing to Game Events](https://github.com/nwn-dotnet/Anvil/wiki/Subscribing-to-Game-Events)
 - [Bundling Resources with your Plugin](https://github.com/nwn-dotnet/Anvil/wiki/Bundling-Resources-with-your-Plugin)
 - [Attaching Debuggers](https://github.com/nwn-dotnet/Anvil/wiki/Attaching-Debuggers)
+- [Function Hooking](https://github.com/nwn-dotnet/Anvil/wiki/Function-Hooking)
