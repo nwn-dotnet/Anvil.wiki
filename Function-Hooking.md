@@ -20,6 +20,10 @@ If the function signature is incorrect, the server will likely crash immediately
     // In C#, our first parameter is always a pointer to the class (CNWSCreature) that the method is contained in, followed by the method's other parameters.
     // In this case, uint32_t becomes uint, CNWSCreature* becomes void* and CNWSObjectActionNode* becomes void*
     // See the type map table below for converting between C++ and C# types.
+    // The NativeFunction attribute contains the mangled symboled names exported by the base game. 1st one being linux/mac, the 2nd being windows.
+    // You can find these mangled names by running "nm -g" and "dumpbin /exports" on the base game binaries.
+    // You can verify you have the correct address by demangling the name here: https://demangler.com/
+    [NativeFunction("_ZN12CNWSCreature12AIActionRestEP20CNWSObjectActionNode", "?AIActionRest@CNWSCreature@@QEAAIPEAVCNWSObjectActionNode@@@Z")]
     private delegate uint AIActionRestHook(void* pCreature, void* pNode);
   }
 ```
@@ -31,6 +35,7 @@ Now that the delegate is defined, we can declare Anvil's `HookService` as a depe
   [ServiceBindingOptions(InternalBindingPriority.API)]
   internal sealed unsafe class PlayerRestDurationOverrideService
   {
+    [NativeFunction("_ZN12CNWSCreature12AIActionRestEP20CNWSObjectActionNode", "?AIActionRest@CNWSCreature@@QEAAIPEAVCNWSObjectActionNode@@@Z")]
     private delegate uint AIActionRestHook(void* pCreature, void* pNode);
 
     // FunctionHook holds a reference to the original engine function - we store it as a field so we can call it from our hook.
@@ -38,15 +43,14 @@ Now that the delegate is defined, we can declare Anvil's `HookService` as a depe
 
     public PlayerRestDurationOverrideService(HookService hookService)
     {
-      // The first parameter is the name of the C# method that should be called when this hook is called by the base game.
-
-      // The second is the function address of the function to be hooked - it should always be declared as a constant in the FunctionsLinux class.
-      // You can find the address by searching for the method name here: https://raw.githubusercontent.com/nwn-dotnet/NWN.Native/main/src/main/API/FunctionsLinux.cs
-      // And you can verify you have the correct address by demangling the name here: https://demangler.com/
-
-      // For HookOrder - if you are replicating an existing system, it's generally okay to reuse the same hook order.
-      // If in doubt, use HookOrder.Early.
-      aiActionRestHook = hookService.RequestHook<AIActionRestHook>(OnAIActionRest, FunctionsLinux._ZN12CNWSCreature12AIActionRestEP20CNWSObjectActionNode, HookOrder.Late);
+      // For RequestHook, the first parameter is the name of the C# method that should be called when this hook is called by the base game.
+      // The second parameter is the order in which the function hook should be established. The rule for ordering should be roughly:
+      // Earliest for pure event notification hooks
+      // Early for skippable events, or events that modify state in before/after
+      // Late for things that provide alternative implementation in some cases, like the POS getters in creature
+      // Latest for things that almost never call the original
+      // Final for things that fully reimplement base game functions
+      aiActionRestHook = hookService.RequestHook<AIActionRestHook>(OnAIActionRest, HookOrder.Late);
     }
 
     // With the function hooked, the original method will no-longer be called.
@@ -79,9 +83,10 @@ Once the base game function has been called, we restore the table value to the o
 
     public PlayerRestDurationOverrideService(HookService hookService)
     {
-      aiActionRestHook = hookService.RequestHook<AIActionRestHook>(OnAIActionRest, FunctionsLinux._ZN12CNWSCreature12AIActionRestEP20CNWSObjectActionNode, HookOrder.Late);
+      aiActionRestHook = hookService.RequestHook<AIActionRestHook>(OnAIActionRest, HookOrder.Late);
     }
 
+    [NativeFunction("_ZN12CNWSCreature12AIActionRestEP20CNWSObjectActionNode", "?AIActionRest@CNWSCreature@@QEAAIPEAVCNWSObjectActionNode@@@Z")]
     private delegate uint AIActionRestHook(void* pCreature, void* pNode);
 
     public void ClearDurationOverride(NwCreature creature)
@@ -186,14 +191,14 @@ public sealed class OnServerCharacterSave : IEvent
         // The type arguments <void*, int, int> for the delegate* are the function parameters (void*, int), followed by the return value (int).
         delegate* unmanaged<void*, int, int> pHook = &OnSaveServerCharacter;
 
-        // For RequestHook, the first parameter is the function pointer we just created.
-        // The second is the function address of the function to be hooked - it should always be declared as a constant in the FunctionsLinux class.
-        // You can find the address by searching for the method name here: https://raw.githubusercontent.com/nwn-dotnet/NWN.Native/main/src/main/API/FunctionsLinux.cs
-        // And you can verify you have the correct address by demangling the name here: https://demangler.com/
-
-        // For HookOrder - if you are replicating an existing system, it's generally okay to reuse the same hook order.
-        // If in doubt, use HookOrder.Early.
-        SaveServerCharacterFunctionHook = HookService.RequestHook<SaveServerCharacterHook>(pHook, FunctionsLinux._ZN10CNWSPlayer19SaveServerCharacterEi, HookOrder.Early);
+        // For RequestHook, the first parameter is the name of the C# method that should be called when this hook is called by the base game.
+        // The second parameter is the order in which the function hook should be established. The rule for ordering should be roughly:
+        // Earliest for pure event notification hooks
+        // Early for skippable events, or events that modify state in before/after
+        // Late for things that provide alternative implementation in some cases, like the POS getters in creature
+        // Latest for things that almost never call the original
+        // Final for things that fully reimplement base game functions
+        SaveServerCharacterFunctionHook = HookService.RequestHook<SaveServerCharacterHook>(pHook, HookOrder.Early);
 
         // Finally, we return our created hook so it is correctly disposed when the server shuts down.
         return new IDisposable[] { SaveServerCharacterFunctionHook };
@@ -237,7 +242,7 @@ Next, we add public properties (with documentation!) that represent the data tha
       protected override IDisposable[] RequestHooks()
       {
         delegate* unmanaged<void*, int, int> pHook = &OnSaveServerCharacter;
-        SaveServerCharacterFunctionHook = HookService.RequestHook<SaveServerCharacterHook>(pHook, FunctionsLinux._ZN10CNWSPlayer19SaveServerCharacterEi, HookOrder.Early);
+        SaveServerCharacterFunctionHook = HookService.RequestHook<SaveServerCharacterHook>(pHook, HookOrder.Early);
 
         return new IDisposable[] { SaveServerCharacterFunctionHook };
       }
@@ -277,7 +282,7 @@ Finally, we generate the event call and handle it in our hooked function:
       protected override IDisposable[] RequestHooks()
       {
         delegate* unmanaged<void*, int, int> pHook = &OnSaveServerCharacter;
-        SaveServerCharacterFunctionHook = HookService.RequestHook<SaveServerCharacterHook>(pHook, FunctionsLinux._ZN10CNWSPlayer19SaveServerCharacterEi, HookOrder.Early);
+        SaveServerCharacterFunctionHook = HookService.RequestHook<SaveServerCharacterHook>(pHook, HookOrder.Early);
 
         return new IDisposable[] { SaveServerCharacterFunctionHook };
       }
