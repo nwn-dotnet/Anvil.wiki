@@ -27,6 +27,8 @@
 NWNX_DOTNET_SKIP=n
 NWNX_SWIG_DOTNET_SKIP=n
 NWNX_DOTNET_ASSEMBLY=/your/path/to/NWN.Anvil # Where "NWN.Anvil.dll" was extracted in step 3, without the extension. E.g: NWNX_DOTNET_ASSEMBLY=/nwn/home/modbin/Anvil
-# NWNX_DOTNET_ENTRYPOINT= # Make sure this option does not exist in your config
+NWNX_DOTNET_ENTRYPOINT=Anvil.AnvilCore
+NWNX_DOTNET_METHOD=Bootstrap
+NWNX_DOTNET_NEW_BOOTSTRAP=true
 ```
 The DotNET and SWIG_DotNET plugins are required for the library to work. Make sure they are enabled!
