@@ -23,7 +23,7 @@ The NWN server/client bundles an old version of the OpenSSL version library - 1.
 
 Modern Linux distros no-longer include this version of OpenSSL, and instead include OpenSSL 3.
 
-Since both versions are present when running the server, this causes a conflict when running DotNET as it will try to link to the system bundled OpenSSL 3 version, when OpenSSL 1 has already been intialized and referenced by the base game.
+Since both versions are present when running the server, this causes a conflict when running DotNET as it will try to link to the system bundled OpenSSL 3 version, when OpenSSL 1 has already been initialized and referenced by the base game.
 
 ## Fix
 
